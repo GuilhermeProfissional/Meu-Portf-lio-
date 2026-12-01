@@ -1,0 +1,203 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Inteligência de Audiência | Portfólio</title></head><body style="margin:0;padding:20px;background:#f3f6fa"><style>
+#ai-audience-case, #ai-audience-case * { box-sizing: border-box; }
+#ai-audience-case {
+  --ink: #172b4d; --muted: #64748b; --line: #e5eaf1; --soft: #f5f8fc;
+  --blue: #2864c5; --blue2: #eaf1ff; --green: #16845b; --green-bg: #eaf7f1;
+  --amber: #b7791f; --amber-bg: #fff7e8; --red: #c44f56; --red-bg: #fff0f0;
+  width: 100%; max-width: 1120px; margin: 0 auto; padding: 12px 10px 28px;
+  color: #1e293b; font-family: Inter, Arial, Helvetica, sans-serif; line-height: 1.55;
+  background: #fff; overflow-wrap: anywhere;
+}
+#ai-audience-case h1, #ai-audience-case h2, #ai-audience-case h3, #ai-audience-case p { margin: 0; }
+#ai-audience-case .hero { position: relative; overflow: hidden; padding: 34px 34px 30px; border-radius: 22px; color: #fff; background: linear-gradient(125deg,#14243b 0%,#1d3b66 58%,#285a9a 100%); }
+#ai-audience-case .hero:after { content:""; position:absolute; width:290px; height:290px; border:1px solid rgba(255,255,255,.12); border-radius:50%; right:-85px; top:-125px; box-shadow:0 0 0 32px rgba(255,255,255,.035),0 0 0 68px rgba(255,255,255,.025); }
+#ai-audience-case .eyebrow { display:flex; align-items:center; gap:9px; color:#bcd5f9; font-size:11px; font-weight:800; letter-spacing:.13em; text-transform:uppercase; }
+#ai-audience-case .eyebrow i { display:inline-block; width:7px; height:7px; border-radius:50%; background:#78b3ff; box-shadow:0 0 0 5px rgba(120,179,255,.16); }
+#ai-audience-case .hero h1 { max-width:720px; margin-top:17px; font-size:clamp(31px,5vw,48px); line-height:1.07; letter-spacing:-.04em; color:#fff; font-weight:800; }
+#ai-audience-case .hero-sub { max-width:720px; margin-top:13px; color:#dbe8f8; font-size:16px; }
+#ai-audience-case .tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:23px; }
+#ai-audience-case .tag { padding:6px 10px; border:1px solid rgba(255,255,255,.22); border-radius:999px; color:#f4f8ff; background:rgba(255,255,255,.08); font-size:11px; font-weight:700; letter-spacing:.02em; }
+#ai-audience-case .hero-meta { margin-top:24px; padding-top:16px; border-top:1px solid rgba(255,255,255,.16); color:#c6d6ea; font-size:12px; }
+#ai-audience-case .section { margin-top:27px; }
+#ai-audience-case .section-head { display:flex; align-items:flex-end; justify-content:space-between; gap:14px; margin-bottom:13px; }
+#ai-audience-case .kicker { color:var(--blue); font-size:10px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; }
+#ai-audience-case h2 { margin-top:4px; color:var(--ink); font-size:23px; line-height:1.2; letter-spacing:-.025em; font-weight:800; }
+#ai-audience-case .section-desc { max-width:590px; margin-top:6px; color:var(--muted); font-size:13px; }
+#ai-audience-case .grid { display:grid; gap:12px; }
+#ai-audience-case .metrics { grid-template-columns:repeat(4,minmax(0,1fr)); }
+#ai-audience-case .metric, #ai-audience-case .panel, #ai-audience-case .insight, #ai-audience-case .recommend, #ai-audience-case .step { border:1px solid var(--line); border-radius:16px; background:#fff; }
+#ai-audience-case .metric { padding:17px 17px 15px; min-height:116px; }
+#ai-audience-case .metric-label { color:#64748b; font-size:11px; font-weight:700; }
+#ai-audience-case .metric-value { margin-top:6px; color:var(--ink); font-size:31px; line-height:1.1; letter-spacing:-.04em; font-weight:800; }
+#ai-audience-case .metric-note { margin-top:5px; color:#718096; font-size:11px; }
+#ai-audience-case .layout-2 { grid-template-columns:1.03fr .97fr; }
+#ai-audience-case .panel { padding:20px; }
+#ai-audience-case .panel-title { color:var(--ink); font-size:15px; font-weight:800; }
+#ai-audience-case .panel-sub { margin-top:4px; color:var(--muted); font-size:11px; }
+#ai-audience-case .polarity-body { display:flex; align-items:center; gap:23px; margin-top:19px; }
+#ai-audience-case .donut { position:relative; flex:0 0 156px; width:156px; height:156px; }
+#ai-audience-case .donut svg { display:block; width:100%; height:100%; transform:rotate(-90deg); }
+#ai-audience-case .donut-center { position:absolute; z-index:1; inset:0; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; }
+#ai-audience-case .donut-center strong { color:var(--ink); font-size:29px; letter-spacing:-.04em; }
+#ai-audience-case .donut-center span { color:#718096; font-size:10px; }
+#ai-audience-case .legend { display:grid; gap:11px; flex:1; min-width:0; }
+#ai-audience-case .legend-row { display:grid; grid-template-columns:10px 1fr auto; gap:8px; align-items:center; font-size:12px; }
+#ai-audience-case .dot { width:9px; height:9px; border-radius:50%; }
+#ai-audience-case .legend-name { color:#526174; }
+#ai-audience-case .legend-value { color:var(--ink); font-weight:800; font-variant-numeric:tabular-nums; }
+#ai-audience-case .bar-list { display:grid; gap:14px; margin-top:18px; }
+#ai-audience-case .bar-top { display:flex; justify-content:space-between; gap:12px; color:#49586c; font-size:12px; }
+#ai-audience-case .bar-top strong { color:var(--ink); font-variant-numeric:tabular-nums; }
+#ai-audience-case .bar-track { height:8px; margin-top:6px; border-radius:99px; overflow:hidden; background:#edf1f6; }
+#ai-audience-case .bar-fill { height:100%; border-radius:99px; background:linear-gradient(90deg,#4f82d2,#80a9e5); }
+#ai-audience-case .bar-fill.green { background:linear-gradient(90deg,#16845b,#69bb92); }
+#ai-audience-case .bar-fill.amber { background:linear-gradient(90deg,#c28a2d,#ebc16e); }
+#ai-audience-case .bar-fill.red { background:linear-gradient(90deg,#c44f56,#e28b90); }
+#ai-audience-case .note { margin-top:15px; padding:11px 13px; border-radius:11px; background:var(--soft); color:#627188; font-size:11px; }
+#ai-audience-case .note strong { color:#334155; }
+#ai-audience-case .intent-grid { grid-template-columns:repeat(5,minmax(0,1fr)); }
+#ai-audience-case .intent { padding:15px 13px; border:1px solid var(--line); border-radius:14px; background:#fff; }
+#ai-audience-case .intent-num { color:var(--blue); font-size:27px; font-weight:800; letter-spacing:-.04em; }
+#ai-audience-case .intent-label { min-height:36px; margin-top:4px; color:#49586c; font-size:11px; font-weight:700; line-height:1.35; }
+#ai-audience-case .intent-bar { height:5px; margin-top:11px; overflow:hidden; border-radius:99px; background:#edf1f6; }
+#ai-audience-case .intent-bar span { display:block; height:100%; border-radius:99px; background:#4f82d2; }
+#ai-audience-case .three { grid-template-columns:repeat(3,minmax(0,1fr)); }
+#ai-audience-case .step { position:relative; padding:17px; }
+#ai-audience-case .step-no { display:inline-flex; width:28px; height:28px; align-items:center; justify-content:center; border-radius:9px; color:var(--blue); background:var(--blue2); font-size:12px; font-weight:800; }
+#ai-audience-case .step h3 { margin-top:12px; color:var(--ink); font-size:14px; font-weight:800; }
+#ai-audience-case .step p { margin-top:6px; color:var(--muted); font-size:11px; }
+#ai-audience-case .insights { grid-template-columns:repeat(2,minmax(0,1fr)); }
+#ai-audience-case .insight { padding:17px; }
+#ai-audience-case .insight-top { display:flex; align-items:center; gap:9px; }
+#ai-audience-case .insight-symbol { display:flex; width:30px; height:30px; align-items:center; justify-content:center; border-radius:9px; color:var(--blue); background:var(--blue2); font-size:14px; font-weight:800; }
+#ai-audience-case .insight h3 { color:var(--ink); font-size:13px; font-weight:800; }
+#ai-audience-case .insight p { margin-top:8px; color:var(--muted); font-size:11px; }
+#ai-audience-case .recommend-list { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; }
+#ai-audience-case .recommend { min-height:138px; padding:14px; background:linear-gradient(180deg,#fff 0%,#f9fbfe 100%); }
+#ai-audience-case .recommend-no { color:#88a0c0; font-size:10px; font-weight:800; letter-spacing:.1em; }
+#ai-audience-case .recommend h3 { margin-top:11px; color:var(--ink); font-size:13px; line-height:1.3; }
+#ai-audience-case .recommend p { margin-top:6px; color:var(--muted); font-size:10px; line-height:1.45; }
+#ai-audience-case .ai-box { display:grid; grid-template-columns:1fr 1fr; gap:18px; padding:22px; border-radius:18px; color:#eaf2ff; background:#172b4d; }
+#ai-audience-case .ai-box h3 { color:#fff; font-size:15px; }
+#ai-audience-case .ai-box p, #ai-audience-case .ai-box li { color:#cfdbec; font-size:11px; }
+#ai-audience-case .ai-box ul { margin:9px 0 0; padding-left:17px; }
+#ai-audience-case .ai-box li { margin:4px 0; }
+#ai-audience-case .method { padding:16px 18px; border:1px solid #f0dcae; border-radius:14px; background:#fffaf0; }
+#ai-audience-case .method h3 { color:#805b17; font-size:12px; }
+#ai-audience-case .method p { margin-top:6px; color:#775f35; font-size:11px; }
+#ai-audience-case .footer { margin-top:25px; padding-top:15px; border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:12px; color:#8793a4; font-size:10px; }
+@media (max-width:760px) {
+ #ai-audience-case .hero { padding:27px 22px 23px; }
+ #ai-audience-case .metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ #ai-audience-case .layout-2 { grid-template-columns:1fr; }
+ #ai-audience-case .intent-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ #ai-audience-case .three { grid-template-columns:1fr; }
+ #ai-audience-case .recommend-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ #ai-audience-case .ai-box { grid-template-columns:1fr; }
+}
+@media (max-width:420px) {
+ #ai-audience-case { padding:4px 2px 20px; }
+ #ai-audience-case .polarity-body { flex-direction:column; }
+ #ai-audience-case .legend { width:100%; }
+ #ai-audience-case .insights { grid-template-columns:1fr; }
+ #ai-audience-case .recommend-list { grid-template-columns:1fr 1fr; }
+ #ai-audience-case .section-head { display:block; }
+}
+</style>
+<section id="ai-audience-case">
+  <header class="hero">
+    <div class="eyebrow"><i></i> Estudo de caso · Inteligência Artificial & Dados</div>
+    <h1>Inteligência de Audiência</h1>
+    <p class="hero-sub">Análise de sentimentos com IA para transformar comentários em insights e orientar novas produções audiovisuais.</p>
+    <div class="tags"><span class="tag">IA Generativa</span><span class="tag">Análise de Sentimentos</span><span class="tag">Processamento Textual</span><span class="tag">Data Analytics</span></div>
+    <div class="hero-meta">Projeto aplicado a comentários de vídeos sobre o Rio de Janeiro · 1.000 registros analisados</div>
+  </header>
+
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">01 · Visão geral</div><h2>O projeto em números</h2><p class="section-desc">Uma leitura estruturada da percepção, das emoções e dos sinais de comportamento presentes nos comentários.</p></div></div>
+    <div class="grid metrics">
+      <div class="metric"><div class="metric-label">COMENTÁRIOS ANALISADOS</div><div class="metric-value">1.000</div><div class="metric-note">Base textual do estudo</div></div>
+      <div class="metric"><div class="metric-label">USUÁRIOS IDENTIFICADOS</div><div class="metric-value">949</div><div class="metric-note">Identificadores distintos</div></div>
+      <div class="metric"><div class="metric-label">PERCEPÇÃO POSITIVA</div><div class="metric-value" style="color:#16845b">63,5%</div><div class="metric-note">635 comentários classificados</div></div>
+      <div class="metric"><div class="metric-label">DIMENSÕES ANALISADAS</div><div class="metric-value">03</div><div class="metric-note">Polaridade, emoções e intenção</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">02 · Percepção do público</div><h2>Análise de polaridade</h2><p class="section-desc">Como os espectadores se posicionam em relação aos conteúdos analisados.</p></div></div>
+    <div class="panel">
+      <div class="panel-title">Distribuição dos sentimentos</div><div class="panel-sub">Classificação do texto principal de cada comentário</div>
+      <div class="polarity-body">
+        <div class="donut"><svg viewBox="0 0 160 160" role="img" aria-label="63,5% positivos, 20,5% mistos, 14,9% negativos e 1,1% neutros"><circle cx="80" cy="80" r="55" fill="none" stroke="#edf1f6" stroke-width="19"/><circle cx="80" cy="80" r="55" fill="none" stroke="#16845b" stroke-width="19" stroke-dasharray="219.91 125.66" stroke-dashoffset="0"/><circle cx="80" cy="80" r="55" fill="none" stroke="#e0a33a" stroke-width="19" stroke-dasharray="70.95 274.62" stroke-dashoffset="-219.91"/><circle cx="80" cy="80" r="55" fill="none" stroke="#c44f56" stroke-width="19" stroke-dasharray="51.57 294" stroke-dashoffset="-290.86"/><circle cx="80" cy="80" r="55" fill="none" stroke="#a7b2c2" stroke-width="19" stroke-dasharray="3.8 341.77" stroke-dashoffset="-342.43"/></svg><div class="donut-center"><strong>1.000</strong><span>comentários</span></div></div>
+        <div class="legend">
+          <div class="legend-row"><span class="dot" style="background:#16845b"></span><span class="legend-name">Positivo</span><span class="legend-value">635 · 63,5%</span></div>
+          <div class="legend-row"><span class="dot" style="background:#e0a33a"></span><span class="legend-name">Misto</span><span class="legend-value">205 · 20,5%</span></div>
+          <div class="legend-row"><span class="dot" style="background:#c44f56"></span><span class="legend-name">Negativo</span><span class="legend-value">149 · 14,9%</span></div>
+          <div class="legend-row"><span class="dot" style="background:#a7b2c2"></span><span class="legend-name">Neutro/indefinido</span><span class="legend-value">11 · 1,1%</span></div>
+        </div>
+      </div>
+      <div class="note"><strong>Leitura:</strong> há predominância de manifestações positivas, mas comentários mistos e negativos também revelam pontos específicos de melhoria.</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">03 · Experiência do espectador</div><h2>Análise de emoções</h2><p class="section-desc">Emoções identificadas nos comentários. Um mesmo registro pode apresentar mais de uma emoção.</p></div></div>
+    <div class="panel">
+      <div class="panel-title">Ocorrências emocionais</div><div class="panel-sub">Quantidade de comentários em que cada sinal foi identificado</div>
+      <div class="bar-list">
+        <div><div class="bar-top"><span>Admiração e encantamento</span><strong>369</strong></div><div class="bar-track"><div class="bar-fill green" style="width:100%"></div></div></div>
+        <div><div class="bar-top"><span>Frustração e decepção</span><strong>309</strong></div><div class="bar-track"><div class="bar-fill red" style="width:83.7%"></div></div></div>
+        <div><div class="bar-top"><span>Alegria e entusiasmo</span><strong>221</strong></div><div class="bar-track"><div class="bar-fill green" style="width:59.9%"></div></div></div>
+        <div><div class="bar-top"><span>Surpresa e curiosidade</span><strong>131</strong></div><div class="bar-track"><div class="bar-fill" style="width:35.5%"></div></div></div>
+        <div><div class="bar-top"><span>Nostalgia e afeto</span><strong>69</strong></div><div class="bar-track"><div class="bar-fill amber" style="width:18.7%"></div></div></div>
+      </div>
+      <div class="note"><strong>Leitura:</strong> admiração e encantamento indicam força na experiência visual; frustração e decepção apontam oportunidades ligadas à clareza, profundidade e ritmo.</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">04 · Sinais de comportamento</div><h2>Intenção da audiência</h2><p class="section-desc">O que os comentários sugerem sobre o que o público gostaria de fazer, conhecer ou experimentar.</p></div></div>
+    <div class="grid intent-grid">
+      <div class="intent"><div class="intent-num">115</div><div class="intent-label">Pedido por mais informação e profundidade</div><div class="intent-bar"><span style="width:100%"></span></div></div>
+      <div class="intent"><div class="intent-num">115</div><div class="intent-label">Memória e identificação afetiva</div><div class="intent-bar"><span style="width:100%"></span></div></div>
+      <div class="intent"><div class="intent-num">97</div><div class="intent-label">Desejo de visitar ou conhecer</div><div class="intent-bar"><span style="width:84.3%"></span></div></div>
+      <div class="intent"><div class="intent-num">40</div><div class="intent-label">Salvar ou rever o conteúdo</div><div class="intent-bar"><span style="width:34.8%"></span></div></div>
+      <div class="intent"><div class="intent-num">40</div><div class="intent-label">Compartilhar com outras pessoas</div><div class="intent-bar"><span style="width:34.8%"></span></div></div>
+    </div>
+    <div class="note"><strong>Nota:</strong> as categorias podem se sobrepor. Os mesmos 40 comentários indicaram intenção de salvar/rever e compartilhar; os números representam sinais identificados, não pessoas únicas por categoria.</div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">05 · Síntese analítica</div><h2>Da percepção ao insight</h2><p class="section-desc">A combinação das três dimensões ajuda a traduzir comentários em direcionamentos para o conteúdo.</p></div></div>
+    <div class="grid insights">
+      <div class="insight"><div class="insight-top"><span class="insight-symbol">↗</span><h3>Preservar a força visual</h3></div><p>Os sinais de admiração e encantamento reforçam a importância da fotografia, dos lugares e da ambientação.</p></div>
+      <div class="insight"><div class="insight-top"><span class="insight-symbol">⌁</span><h3>Aprofundar roteiro e contexto</h3></div><p>Pedidos por mais informações sugerem explorar histórias, curiosidades e contexto cultural dos locais.</p></div>
+      <div class="insight"><div class="insight-top"><span class="insight-symbol">◎</span><h3>Revisar ritmo e clareza</h3></div><p>Críticas sobre edição e formato apontam oportunidades para melhorar a compreensão e o ritmo narrativo.</p></div>
+      <div class="insight"><div class="insight-top"><span class="insight-symbol">♡</span><h3>Explorar conexão afetiva</h3></div><p>Memórias e nostalgia indicam espaço para narrativas que valorizem experiências e histórias pessoais.</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">06 · Aplicação prática</div><h2>Oportunidades para novas produções</h2><p class="section-desc">Linhas editoriais sugeridas a partir dos sinais encontrados na base.</p></div></div>
+    <div class="recommend-list">
+      <div class="recommend"><div class="recommend-no">IDEIA 01</div><h3>Rio além dos cartões-postais</h3><p>Histórias, curiosidades e lugares pouco explorados.</p></div>
+      <div class="recommend"><div class="recommend-no">IDEIA 02</div><h3>Sabores do Rio</h3><p>Gastronomia, cultura e experiências locais.</p></div>
+      <div class="recommend"><div class="recommend-no">IDEIA 03</div><h3>Roteiros para conhecer</h3><p>Guias práticos e destinos que despertam interesse.</p></div>
+      <div class="recommend"><div class="recommend-no">IDEIA 04</div><h3>Histórias e memórias</h3><p>Narrativas afetivas e experiências pessoais.</p></div>
+      <div class="recommend"><div class="recommend-no">IDEIA 05</div><h3>Um novo olhar sobre o Rio</h3><p>Manter a estética e aprimorar roteiro e edição.</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="kicker">07 · Método e tecnologia</div><h2>Como a IA foi aplicada</h2></div></div>
+    <div class="ai-box">
+      <div><h3>Inteligência Artificial como apoio analítico</h3><p style="margin-top:7px">Utilizei o ChatGPT para apoiar a estruturação das dimensões de análise, organizar e interpretar padrões textuais, sintetizar os achados e transformar resultados em recomendações editoriais.</p></div>
+      <div><h3>Competências demonstradas</h3><ul><li>IA generativa aplicada à análise de dados</li><li>Análise exploratória de textos não estruturados</li><li>Interpretação de sentimentos e emoções</li><li>Síntese de insights e recomendações</li><li>Comunicação visual de resultados</li></ul></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="method"><h3>NOTA METODOLÓGICA E LIMITAÇÕES</h3><p>A classificação quantitativa desta versão é exploratória e foi realizada por regras linguísticas; não foi treinado nem validado um modelo próprio de Machine Learning. A base contém 1.000 comentários, mas 922 registros (92,2%) pertencem a textos que aparecem mais de uma vez. Além disso, 264 comentários (26,4%) contêm uma frase elogiosa padronizada, isolada da análise do texto principal. A base não informa vídeo de origem, data, visualizações ou perfil demográfico. Portanto, os resultados indicam padrões da amostra analisada e não devem ser generalizados para toda a audiência.</p></div>
+  </section>
+  <footer class="footer"><span>PORTFÓLIO · ESTUDO DE CASO EM IA E ANÁLISE DE DADOS</span><span>Dados tratados de forma agregada, sem exibição de nomes de usuários.</span></footer>
+</section></body></html>
